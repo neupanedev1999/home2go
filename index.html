@@ -1,593 +1,171 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="HOME2GO LTD — letting and operating of own or leased real estate in London." />
-  <title>HOME2GO LTD | Letting & Property Management</title>
+  <meta charset="UTF-8" />
+  <title>Home2Go | Tenants & Letting Management</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
   <style>
-    :root{
-      --bg:#0b1020;
-      --card:#121a33;
-      --text:#e9ecf5;
-      --muted:#b7bed6;
-      --brand:#7aa2ff;
-      --brand2:#7ff0d4;
-      --border:rgba(255,255,255,.12);
-      --shadow: 0 14px 40px rgba(0,0,0,.35);
-      --radius:18px;
-      --max:1100px;
-    }
-    *{box-sizing:border-box}
-    html,body{height:100%}
-    body{
-      margin:0;
-      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
-      color:var(--text);
-      background: radial-gradient(1200px 600px at 20% 0%, rgba(122,162,255,.25), transparent 55%),
-                  radial-gradient(900px 520px at 90% 10%, rgba(127,240,212,.18), transparent 55%),
-                  linear-gradient(180deg, #070a14 0%, var(--bg) 45%, #070a14 100%);
-      line-height:1.55;
-    }
-    a{color:inherit}
-    .container{max-width:var(--max); margin:0 auto; padding:0 18px;}
-
-    /* Header */
-    header{
-      position:sticky; top:0; z-index:20;
-      background: rgba(7,10,20,.68);
-      backdrop-filter: blur(10px);
-      border-bottom:1px solid rgba(255,255,255,.08);
-    }
-    .nav{
-      display:flex; align-items:center; justify-content:space-between;
-      padding:14px 0;
-      gap:12px;
-    }
-    .brand{
-      display:flex; align-items:center; gap:10px;
-      text-decoration:none;
-    }
-    .logo{
-      width:36px; height:36px; border-radius:12px;
-      background: linear-gradient(135deg, var(--brand), var(--brand2));
-      box-shadow: 0 10px 30px rgba(122,162,255,.22);
-      position:relative;
-      overflow:hidden;
-    }
-    .logo::after{
-      content:"";
-      position:absolute; inset:-30% -30% auto auto;
-      width:90px; height:90px;
-      background: rgba(255,255,255,.18);
-      transform: rotate(25deg);
-    }
-    .brand strong{letter-spacing:.3px}
-    nav ul{list-style:none; margin:0; padding:0; display:flex; gap:10px; flex-wrap:wrap;}
-    nav a{
-      text-decoration:none;
-      padding:8px 10px;
-      border-radius:999px;
-      color:var(--muted);
-      border:1px solid transparent;
-    }
-    nav a:hover, nav a:focus{color:var(--text); border-color:rgba(255,255,255,.14); outline:none;}
-
-    .cta{
-      display:flex; align-items:center; gap:10px;
-    }
-    .btn{
-      appearance:none; border:none;
-      padding:10px 12px;
-      border-radius:999px;
-      background: rgba(255,255,255,.08);
-      color:var(--text);
-      cursor:pointer;
-      border:1px solid rgba(255,255,255,.12);
-    }
-    .btn:hover{background: rgba(255,255,255,.12)}
-    .btn.primary{
-      background: linear-gradient(135deg, var(--brand), var(--brand2));
-      color:#071023;
-      border-color: rgba(255,255,255,.0);
-      font-weight:650;
-    }
-    .btn.primary:hover{filter:saturate(1.06) brightness(1.03)}
-
-    /* Hero */
-    .hero{padding:56px 0 18px;}
-    .heroGrid{
-      display:grid;
-      grid-template-columns: 1.2fr .8fr;
-      gap:18px;
-      align-items:stretch;
-    }
-    .card{
-      background: rgba(18,26,51,.72);
-      border:1px solid rgba(255,255,255,.10);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-    }
-    .heroMain{padding:28px;}
-    .kicker{
-      display:inline-flex; align-items:center; gap:10px;
-      color:var(--muted);
-      font-size:14px;
-      padding:7px 10px;
-      border-radius:999px;
-      border:1px solid rgba(255,255,255,.12);
-      background: rgba(0,0,0,.16);
-    }
-    .dot{width:9px;height:9px;border-radius:99px;background:var(--brand2); box-shadow:0 0 0 4px rgba(127,240,212,.14)}
-    h1{font-size:42px; line-height:1.07; margin:14px 0 10px; letter-spacing:-.6px;}
-    .lead{color:var(--muted); font-size:16.5px; margin:0 0 18px;}
-    .heroActions{display:flex; gap:10px; flex-wrap:wrap;}
-
-    .heroSide{padding:18px; display:flex; flex-direction:column; gap:12px;}
-    .stat{
-      padding:16px;
-      border-radius: 16px;
-      border:1px solid rgba(255,255,255,.10);
-      background: rgba(0,0,0,.14);
-    }
-    .stat b{font-size:15px}
-    .stat p{margin:6px 0 0; color:var(--muted); font-size:14px}
-
-    /* Sections */
-    section{padding:22px 0;}
-    .sectionTitle{display:flex; align-items:end; justify-content:space-between; gap:12px; margin-bottom:12px;}
-    .sectionTitle h2{margin:0; font-size:22px; letter-spacing:-.2px}
-    .sectionTitle span{color:var(--muted); font-size:14px}
-
-    .grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
-    .grid2{display:grid; grid-template-columns:repeat(2,1fr); gap:14px;}
-
-    .feature{padding:18px;}
-    .feature h3{margin:0 0 8px; font-size:16.5px}
-    .feature p{margin:0; color:var(--muted); font-size:14.5px}
-
-    .pill{
-      display:inline-flex; align-items:center;
-      padding:6px 10px;
-      border-radius:999px;
-      border:1px solid rgba(255,255,255,.12);
-      color:var(--muted);
-      font-size:13px;
-      background: rgba(0,0,0,.12);
-      margin:0 8px 8px 0;
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #0b0f1a;
+      color: #fff;
     }
 
-    /* Company info */
-    .info{padding:18px;}
-    .info dl{margin:0; display:grid; grid-template-columns: 1fr 1fr; gap:10px 14px;}
-    .info dt{color:var(--muted); font-size:13px}
-    .info dd{margin:2px 0 0; font-weight:600}
+    header {
+      background: #0b0f1a;
+      padding: 16px 24px;
+      border-bottom: 1px solid #222;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
 
-    /* Contact */
-    .contact{padding:18px; display:grid; grid-template-columns: 1fr 1fr; gap:14px;}
-    .contact .box{padding:18px; border-radius:16px; border:1px solid rgba(255,255,255,.10); background: rgba(0,0,0,.14)}
-    label{display:block; font-size:13px; color:var(--muted); margin:10px 0 6px}
-    input, textarea{
-      width:100%;
-      padding:12px 12px;
+    header img {
+      height: 48px;
+      border-radius: 10px;
+    }
+
+    main {
+      padding: 40px 24px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    h1, h2 {
+      color: #f5d27a;
+    }
+
+    .card {
+      background: #12182a;
+      padding: 24px;
       border-radius: 14px;
-      border: 1px solid rgba(255,255,255,.14);
-      background: rgba(7,10,20,.55);
-      color: var(--text);
-      outline:none;
+      margin-bottom: 24px;
     }
-    textarea{min-height:110px; resize:vertical}
-    input:focus, textarea:focus{border-color: rgba(127,240,212,.55); box-shadow: 0 0 0 4px rgba(127,240,212,.12)}
 
-    /* Footer */
-    footer{padding:22px 0 70px; color:var(--muted);}
-    .foot{
-      display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
-      border-top:1px solid rgba(255,255,255,.10);
-      padding-top:18px;
+    a {
+      color: #f5d27a;
+      text-decoration: none;
     }
 
     /* Cookie banner */
-    .cookieBanner{
-      position:fixed; left:16px; right:16px; bottom:16px; z-index:50;
-      max-width: var(--max);
-      margin:0 auto;
-      padding:14px;
-      border-radius: 18px;
-      background: rgba(18,26,51,.88);
-      border:1px solid rgba(255,255,255,.12);
-      backdrop-filter: blur(10px);
-      box-shadow: var(--shadow);
-      display:none;
+    #cookieBanner {
+      position: fixed;
+      bottom: 16px;
+      left: 16px;
+      right: 16px;
+      background: #12182a;
+      border: 1px solid #333;
+      padding: 16px;
+      border-radius: 14px;
+      display: none;
+      z-index: 1000;
     }
-    .cookieRow{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; flex-wrap:wrap;}
-    .cookieText{max-width: 760px}
-    .cookieText p{margin:0; color:var(--muted); font-size:14px}
-    .cookieText b{color:var(--text)}
-    .cookieActions{display:flex; gap:10px; flex-wrap:wrap}
-    .linkBtn{background:transparent; border:none; color:var(--muted); text-decoration:underline; cursor:pointer; padding:10px 8px}
-    .linkBtn:hover{color:var(--text)}
 
-    dialog{
-      border:none;
-      border-radius: 18px;
-      padding:0;
-      max-width: 760px;
-      width: calc(100% - 24px);
-      background: rgba(18,26,51,.96);
-      color: var(--text);
-      border:1px solid rgba(255,255,255,.14);
-      box-shadow: var(--shadow);
+    .cookie-actions button {
+      margin-right: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
     }
-    dialog::backdrop{background: rgba(0,0,0,.55)}
-    .modalHead{padding:16px 18px; border-bottom:1px solid rgba(255,255,255,.10); display:flex; justify-content:space-between; gap:10px; align-items:center}
-    .modalBody{padding:16px 18px; color:var(--muted)}
-    .modalBody h4{margin:0 0 8px; color:var(--text)}
-    .modalBody p{margin:0 0 10px}
-    .modalFoot{padding:16px 18px; border-top:1px solid rgba(255,255,255,.10); display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap}
 
-    /* Responsive */
-    @media (max-width: 900px){
-      .heroGrid{grid-template-columns: 1fr;}
-      h1{font-size:36px}
-      .grid3{grid-template-columns:1fr}
-      .grid2{grid-template-columns:1fr}
-      .contact{grid-template-columns:1fr}
-      .info dl{grid-template-columns:1fr}
+    .accept {
+      background: gold;
+      color: #000;
+    }
+
+    .reject {
+      background: #444;
+      color: #fff;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      border-top: 1px solid #222;
+      color: #aaa;
     }
   </style>
 </head>
+
 <body>
-  <header>
-    <div class="container">
-      <div class="nav" role="navigation" aria-label="Primary">
-        <a class="brand" href="#top">
-          <span class="logo" aria-hidden="true"></span>
-          <div>
-            <strong>HOME2GO LTD</strong><br />
-            <span style="color:var(--muted); font-size:12.5px;">Letting & Property Operations</span>
-          </div>
-        </a>
-        <nav aria-label="Site">
-          <ul>
-            <li><a href="#services">Services</a></li>
-            <li><a href="#company">Company</a></li>
-            <li><a href="#contact">Contact</a></li>
-            <li><a href="#cookies">Cookies</a></li>
-          </ul>
-        </nav>
-        <div class="cta">
-          <a class="btn" href="#contact">Enquire</a>
-          <button class="btn primary" id="openCookieSettings" type="button">Cookie settings</button>
-        </div>
-      </div>
-    </div>
-  </header>
 
-  <main id="top" class="container">
-    <section class="hero" aria-label="Hero">
-      <div class="heroGrid">
-        <div class="card heroMain">
-          <div class="kicker"><span class="dot" aria-hidden="true"></span> London-based • Property letting & operations</div>
-          <h1>Reliable letting and smooth property operations — from viewing to move-in.</h1>
-          <p class="lead">HOME2GO LTD provides letting and operating services for own or leased real estate, focused on clear communication, compliant processes, and a great tenant experience.</p>
-          <div class="heroActions">
-            <a class="btn primary" href="#contact">Request a callback</a>
-            <a class="btn" href="#services">Explore services</a>
-          </div>
-          <div style="margin-top:16px; color:var(--muted); font-size:13.5px">
-            <span class="pill">SIC: 68209</span>
-            <span class="pill">Private limited company</span>
-            <span class="pill">Active</span>
-          </div>
-        </div>
-        <aside class="card heroSide" aria-label="Highlights">
-          <div class="stat">
-            <b>Tenant-first approach</b>
-            <p>Clear application steps, responsive support, and transparent move-in information.</p>
-          </div>
-          <div class="stat">
-            <b>Operational clarity</b>
-            <p>Organised documentation, scheduled inspections, and tidy handovers.</p>
-          </div>
-          <div class="stat">
-            <b>Local London footprint</b>
-            <p>Registered office in EC1V, with services tailored to city living.</p>
-          </div>
-        </aside>
-      </div>
-    </section>
+<header>
+  <!-- ✅ LOGO (THIS IS THE IMPORTANT PART) -->
+  <img src="./IMG_0158.JPG" alt="Home2Go Logo" />
+  <strong>Home2Go</strong>
+</header>
 
-    <section id="services" aria-label="Services">
-      <div class="sectionTitle">
-        <h2>Services</h2>
-        <span>Practical support for landlords and tenants</span>
-      </div>
-      <div class="grid3">
-        <div class="card feature">
-          <h3>Letting support</h3>
-          <p>Viewings coordination, tenant onboarding, and smooth move-in guidance.</p>
-        </div>
-        <div class="card feature">
-          <h3>Property operations</h3>
-          <p>Routine checks, contractor coordination, and operational oversight for leased or owned units.</p>
-        </div>
-        <div class="card feature">
-          <h3>Communication & admin</h3>
-          <p>Clear updates, organised records, and a straightforward process from enquiry to key handover.</p>
-        </div>
-      </div>
-    </section>
+<main>
+  <section class="card">
+    <h1>Tenants & Letting Management</h1>
+    <p>
+      Home2Go provides reliable letting and property management services
+      across London with a tenant-first approach.
+    </p>
+  </section>
 
-    <section id="company" aria-label="Company information">
-      <div class="sectionTitle">
-        <h2>Company information</h2>
-        <span>Based on publicly filed details</span>
-      </div>
-      <div class="grid2">
-        <div class="card info" aria-label="Registered details">
-          <dl>
-            <div>
-              <dt>Company name</dt>
-              <dd>HOME2GO LTD</dd>
-            </div>
-            <div>
-              <dt>Company number</dt>
-              <dd>17021832</dd>
-            </div>
-            <div>
-              <dt>Registered office</dt>
-              <dd>30c Greet Sutton Street, London, United Kingdom, EC1V 0DU</dd>
-            </div>
-            <div>
-              <dt>Company type</dt>
-              <dd>Private limited company</dd>
-            </div>
-            <div>
-              <dt>Status</dt>
-              <dd>Active</dd>
-            </div>
-            <div>
-              <dt>Incorporated</dt>
-              <dd>9 February 2026</dd>
-            </div>
-            <div>
-              <dt>Nature of business (SIC)</dt>
-              <dd>68209 — Other letting and operating of own or leased real estate</dd>
-            </div>
-            <div>
-              <dt>Accounts (first due)</dt>
-              <dd>9 November 2027 (made up to 28 February 2027)</dd>
-            </div>
-            <div>
-              <dt>Confirmation statement (first due)</dt>
-              <dd>22 February 2027 (statement date 8 February 2027)</dd>
-            </div>
-          </dl>
-        </div>
+  <section class="card">
+    <h2>Contact</h2>
+    <p>
+      📧 <a href="mailto:hometogoletting@gmail.com">hometogoletting@gmail.com</a><br><br>
+      📞 Pradip: <a href="tel:+447307608280">+44 7307 608280</a><br>
+      📞 Siva: <a href="tel:+447411711044">+44 74117 11044</a>
+    </p>
+  </section>
 
-        <div class="card info" aria-label="What we do">
-          <h3 style="margin:0 0 10px; font-size:16.5px">What HOME2GO LTD does</h3>
-          <p style="margin:0; color:var(--muted)">
-            We focus on the day-to-day reality of letting and operating residential real estate: keeping processes clear, reducing friction for tenants,
-            and making property operations predictable.
-          </p>
-          <div style="margin-top:12px">
-            <span class="pill">Viewings & enquiries</span>
-            <span class="pill">Move-in readiness</span>
-            <span class="pill">Operations support</span>
-            <span class="pill">Documentation</span>
-          </div>
-          <p style="margin:10px 0 0; color:var(--muted); font-size:13.5px">
-            <b style="color:var(--text)">Note:</b> Companies House does not check the accuracy of the information filed.
-          </p>
-        </div>
-      </div>
-    </section>
+  <!-- Cookies section (will hide after choice) -->
+  <section id="cookies" class="card">
+    <h2>Cookies</h2>
+    <p>
+      We use essential cookies to make this website work.
+      With your permission, we also use analytics cookies
+      to improve our services.
+    </p>
+    <button class="accept" onclick="setConsent('accepted')">Accept analytics cookies</button>
+    <button class="reject" onclick="setConsent('rejected')">Reject analytics cookies</button>
+  </section>
+</main>
 
-    <section id="contact" aria-label="Contact">
-      <div class="sectionTitle">
-        <h2>Contact</h2>
-        <span>Send an enquiry — we’ll get back to you</span>
-      </div>
-      <div class="card contact">
-        <div class="box">
-          <h3 style="margin:0 0 8px; font-size:16.5px">Enquiry form</h3>
-          <p style="margin:0 0 8px; color:var(--muted)">This demo form opens your email client (no server required).</p>
-          <form id="contactForm">
-            <label for="name">Name</label>
-            <input id="name" name="name" autocomplete="name" required />
+<footer>
+  © <span id="year"></span> Home2Go LTD
+</footer>
 
-            <label for="email">Email</label>
-            <input id="email" name="email" type="email" autocomplete="email" required />
-
-            <label for="message">Message</label>
-            <textarea id="message" name="message" required></textarea>
-
-            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px">
-              <button class="btn primary" type="submit">Send enquiry</button>
-              <button class="btn" type="reset">Clear</button>
-            </div>
-          </form>
-        </div>
-        <div class="box">
-          <h3 style="margin:0 0 8px; font-size:16.5px">Registered office</h3>
-          <p style="margin:0; color:var(--muted)">30c Greet Sutton Street<br/>London, EC1V 0DU<br/>United Kingdom</p>
-          <div style="margin-top:12px">
-            <a class="btn" target="_blank" rel="noreferrer" href="https://www.google.com/maps?q=30c%20Greet%20Sutton%20Street%2C%20London%20EC1V%200DU">Open in Maps</a>
-          </div>
-          <div style="margin-top:14px; color:var(--muted); font-size:13.5px">
-            <b style="color:var(--text)">Tip:</b> Add your business email and phone number in the HTML once you have them.
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="cookies" aria-label="Cookies">
-      <div class="sectionTitle">
-        <h2>Cookies</h2>
-        <span>Your choices, clearly explained</span>
-      </div>
-      <div class="card info">
-        <h3 style="margin:0 0 8px; font-size:16.5px">Cookie policy (simple)</h3>
-        <p style="margin:0 0 10px; color:var(--muted)">
-          We use <b style="color:var(--text)">essential cookies</b> to make our website work. With your permission, we also use <b style="color:var(--text)">analytics cookies</b>
-          to understand how the site is used and improve it.
-        </p>
-        <div style="display:flex; gap:10px; flex-wrap:wrap">
-          <button class="btn primary" type="button" id="acceptAnalytics">Accept analytics cookies</button>
-          <button class="btn" type="button" id="rejectAnalytics">Reject analytics cookies</button>
-          <button class="btn" type="button" id="viewCookies">View cookies</button>
-        </div>
-        <p style="margin:12px 0 0; color:var(--muted); font-size:13.5px">
-          You can change your choice at any time using <b style="color:var(--text)">Cookie settings</b> in the top-right.
-        </p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="container">
-    <div class="foot">
-      <div>
-        <div style="display:flex; align-items:center; gap:10px;">
-          <span class="logo" aria-hidden="true" style="width:28px;height:28px;border-radius:10px"></span>
-          <div>
-            <div style="font-weight:700; color:var(--text)">HOME2GO LTD</div>
-            <div style="font-size:13px">© <span id="year"></span> • All rights reserved</div>
-          </div>
-        </div>
-      </div>
-      <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center">
-        <button class="linkBtn" type="button" id="openCookieSettings2">Cookie settings</button>
-        <span aria-hidden="true">•</span>
-        <span style="font-size:13px">Built for clarity and compliance</span>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Cookie Banner -->
-  <div class="cookieBanner" id="cookieBanner" role="region" aria-label="Cookie notice">
-    <div class="cookieRow">
-      <div class="cookieText">
-        <p><b>Cookies on HOME2GO LTD website</b></p>
-        <p>We use some essential cookies to make our services work. We’d also like to use analytics cookies so we can understand how you use our services and to make improvements.</p>
-      </div>
-      <div class="cookieActions" aria-label="Cookie actions">
-        <button class="btn primary" type="button" id="bannerAccept">Accept analytics cookies</button>
-        <button class="btn" type="button" id="bannerReject">Reject analytics cookies</button>
-        <button class="btn" type="button" id="bannerView">View cookies</button>
-      </div>
-    </div>
+<!-- Cookie Banner -->
+<div id="cookieBanner">
+  <p>
+    <strong>Cookies on Home2Go</strong><br>
+    We use essential cookies and optional analytics cookies.
+  </p>
+  <div class="cookie-actions">
+    <button class="accept" onclick="setConsent('accepted')">Accept</button>
+    <button class="reject" onclick="setConsent('rejected')">Reject</button>
   </div>
+</div>
 
-  <!-- Cookie Details Modal -->
-  <dialog id="cookieModal" aria-label="Cookie details">
-    <div class="modalHead">
-      <strong>Cookie details</strong>
-      <button class="btn" type="button" id="closeModal" aria-label="Close">Close</button>
-    </div>
-    <div class="modalBody">
-      <h4>Essential cookies</h4>
-      <p>Needed for core site functionality such as remembering your cookie preference. These are always on.</p>
-      <p style="margin-bottom:14px"><span class="pill">cookie_consent</span> stores your preference in your browser (localStorage).</p>
+<script>
+  const CONSENT_KEY = 'home2go_cookie_consent';
 
-      <h4>Analytics cookies</h4>
-      <p>Used to understand how visitors use the site so we can improve content and usability. Only enabled if you accept.</p>
-      <p><span class="pill">analytics_enabled</span> controls whether analytics scripts run.</p>
+  function setConsent(value) {
+    localStorage.setItem(CONSENT_KEY, value);
+    document.getElementById('cookieBanner').style.display = 'none';
+    document.getElementById('cookies').style.display = 'none';
+  }
 
-      <p style="margin-top:14px; font-size:13.5px">This template uses localStorage to keep things simple. If you add a real analytics provider (e.g., GA4), load it only when analytics are accepted.</p>
-    </div>
-    <div class="modalFoot">
-      <button class="btn" type="button" id="modalReject">Reject analytics</button>
-      <button class="btn primary" type="button" id="modalAccept">Accept analytics</button>
-    </div>
-  </dialog>
-
-  <script>
-    // ------------------------------
-    // Cookie consent (essential + optional analytics)
-    // Stores choice in localStorage to keep this template server-free.
-    // ------------------------------
-    const CONSENT_KEY = 'cookie_consent'; // 'accepted' | 'rejected'
-    const ANALYTICS_KEY = 'analytics_enabled'; // 'true' | 'false'
-
-    const banner = document.getElementById('cookieBanner');
-    const modal = document.getElementById('cookieModal');
-
-    function getConsent(){
-      return localStorage.getItem(CONSENT_KEY);
+  function initCookies() {
+    const consent = localStorage.getItem(CONSENT_KEY);
+    if (!consent) {
+      document.getElementById('cookieBanner').style.display = 'block';
+    } else {
+      document.getElementById('cookies').style.display = 'none';
     }
+  }
 
-    function setConsent(value){
-      localStorage.setItem(CONSENT_KEY, value);
-      const analytics = value === 'accepted';
-      localStorage.setItem(ANALYTICS_KEY, analytics ? 'true' : 'false');
-      applyAnalyticsPreference();
-      hideBanner();
-    }
+  document.getElementById('year').textContent = new Date().getFullYear();
+  initCookies();
+</script>
 
-    function showBanner(){ banner.style.display = 'block'; }
-    function hideBanner(){ banner.style.display = 'none'; }
-
-    function openModal(){
-      if (typeof modal.showModal === 'function') modal.showModal();
-      else alert('Cookie details: Essential cookies are always on. Analytics cookies are optional and can be accepted or rejected.');
-    }
-    function closeModal(){ if (modal.open) modal.close(); }
-
-    function applyAnalyticsPreference(){
-      // In a real website you would conditionally load analytics scripts here.
-      // This demo just logs the preference.
-      const enabled = localStorage.getItem(ANALYTICS_KEY) === 'true';
-      window.__analyticsEnabled = enabled;
-      // eslint-disable-next-line no-console
-      console.log('[HOME2GO] Analytics enabled:', enabled);
-    }
-
-    // Banner buttons
-    document.getElementById('bannerAccept').addEventListener('click', () => setConsent('accepted'));
-    document.getElementById('bannerReject').addEventListener('click', () => setConsent('rejected'));
-    document.getElementById('bannerView').addEventListener('click', openModal);
-
-    // Page buttons
-    document.getElementById('acceptAnalytics').addEventListener('click', () => setConsent('accepted'));
-    document.getElementById('rejectAnalytics').addEventListener('click', () => setConsent('rejected'));
-    document.getElementById('viewCookies').addEventListener('click', openModal);
-
-    // Header/footer cookie settings
-    document.getElementById('openCookieSettings').addEventListener('click', openModal);
-    document.getElementById('openCookieSettings2').addEventListener('click', openModal);
-
-    // Modal buttons
-    document.getElementById('modalAccept').addEventListener('click', () => { setConsent('accepted'); closeModal(); });
-    document.getElementById('modalReject').addEventListener('click', () => { setConsent('rejected'); closeModal(); });
-    document.getElementById('closeModal').addEventListener('click', closeModal);
-
-    // Initial consent state
-    const consent = getConsent();
-    if (!consent) showBanner();
-    else { applyAnalyticsPreference(); hideBanner(); }
-
-    // ------------------------------
-    // Contact form (mailto)
-    // ------------------------------
-    document.getElementById('contactForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = document.getElementById('name').value.trim();
-      const email = document.getElementById('email').value.trim();
-      const message = document.getElementById('message').value.trim();
-
-      const subject = encodeURIComponent('HOME2GO LTD enquiry from ' + name);
-      const body = encodeURIComponent(
-        `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}\n\n— Sent via HOME2GO LTD website`);
-
-      // TODO: Replace with your real inbox email when available.
-      const to = 'info@example.com';
-      window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
-    });
-
-    // Year
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
 </body>
 </html>
